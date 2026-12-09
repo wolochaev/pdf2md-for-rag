@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/1468390220.svg)](https://doi.org/10.5281/zenodo.24457638)
 
-Batch-convert *scientific* PDFs to structured Markdown for RAG ingestion, with optional figure export and DOI metadata. LaTeX notation makes extraction noise without flattening formulas.
+Batch-convert *scientific* PDFs to structured Markdown for RAG ingestion, preserving tables, LaTeX formulas, optional figures, and DOI metadata.
 
 The converter uses Docling to extract document structure, tables, and formulas. It writes one Markdown file per PDF and adds a YAML metadata block with the source filename, article title and DOI when available, and conversion status. Figures are not exported by default; enable figure export when they matter to your downstream workflow.
 
@@ -84,7 +84,13 @@ mkdir -p Articles
 Copy a few PDFs into `Articles/`, then run:
 
 ```bash
+source .venv/bin/activate
 python batch_convert.py
+```
+OR
+
+```bash
+./.venv/bin/python batch_convert.py
 ```
 
 The script processes `Articles/*.pdf` without scanning subdirectories. For example, `Articles/article.pdf` produces `Articles/article.md`. Start with one or two representative papers and inspect their tables, formulas, and metadata before processing the full collection.
