@@ -75,9 +75,11 @@ The commands below are for Linux or a compatible shell. Run them from the projec
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install docling pypdf PyYAML
+python -m pip install docling pypdf fonttools PyYAML
 mkdir -p Articles
 ```
+
+`fonttools` is optional for `pypdf`, but installing it upfront avoids font-encoding warnings on PDFs with embedded CFF Type 1 fonts.
 
 Copy a few PDFs into `Articles/`, then run:
 
